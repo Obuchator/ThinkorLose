@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Тест: уровень критического мышления</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f5f9;
+            padding: 20px;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 24px 20px 40px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .sub {
+            color: #334155;
+            border-left: 4px solid #3b82f6;
+            padding-left: 16px;
+            margin: 16px 0 24px 0;
+            font-weight: 400;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eef2ff;
+            border-color: #94a3b8;
+        }
+
+        input[type="radio"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: #3b82f6;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #0f172a;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 20px 0 20px;
+        }
+
+        button {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #475569;
+        }
+        .btn-secondary:hover {
+            background: #334155;
+        }
+
+        .result-area {
+            background: #fef9e3;
+            border-left: 6px solid #f59e0b;
+            padding: 24px;
+            border-radius: 24px;
+            margin-top: 32px;
+        }
+
+        .feedback-item {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .correct-badge {
+            color: #15803d;
+            font-weight: 600;
+            background: #dcfce7;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+        }
+
+        .wrong-badge {
+            color: #b91c1c;
+            background: #fee2e2;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .score-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                padding: 16px;
+            }
+            .question-text {
+                font-size: 1.05rem;
+            }
+            .option label {
+                font-size: 0.92rem;
+            }
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <h1>🧠 Тест на критическое мышление</h1>
+    <div class="sub">Для сотрудников перед тренингом • 15 ситуационных вопросов</div>
+
+    <form id="quizForm">
+        <div id="questionsContainer"></div>
+
+        <div class="button-group">
+            <button type="button" id="submitBtn">✅ Завершить тест и получить обратную связь</button>
+            <button type="button" id="resetBtn" class="btn-secondary">⟳ Сбросить всё</button>
+        </div>
+    </form>
+
+    <div id="resultContainer" style="display: none;"></div>
+</div>
+
+<script>
+    // ----- ВОПРОСЫ (15 шт) -----
+    const questionsData = [
+        { text: "На совещании коллега заявляет: «Все исследования доказывают, что наш продукт лучше конкурентов». Ваши первые действия?",
+          options: ["Принимаю как факт, раз коллега ссылается на исследования.",
+                    "Спрашиваю: «Какие именно исследования? Назовите источники, выборку, методы?»",
+                    "Отвечаю: «Вы ошибаетесь, наш продукт не лучше».",
+                    "Игнорирую — не моя зона ответственности."],
+          correct: 1 },
+        { text: "Вам приходит email от «IT-отдела»: «Срочно перейдите по ссылке и обновите пароль, иначе доступ заблокируют». Что сделаете?",
+          options: ["Перейду по ссылке, чтобы не потерять доступ.",
+                    "Проверю обратный адрес и реальную ссылку, затем сообщу в настоящий IT-отдел.",
+                    "Удалю письмо, так как все письма от IT — спам.",
+                    "Перешлю начальнику с пометкой «Важное»."],
+          correct: 1 },
+        { text: "График продаж: рост +150% за полгода. Руководитель: «Благодаря новой стратегии продажи взлетели». Что проверить в первую очередь?",
+          options: ["Насколько велика база продаж до роста (с 2 до 5 единиц — тоже +150%).",
+                    "Кто именно рисовал график.",
+                    "Не уволился ли аналитик.",
+                    "Ничего, рост очевиден."],
+          correct: 0 },
+        { text: "В отчете: «90% клиентов удовлетворены» (опрос среди 10 клиентов, которые согласились ответить). Какая ошибка?",
+          options: ["Ошибка округления.",
+                    "Смещение выборки и малый размер выборки.",
+                    "Опрос должен быть анонимным.",
+                    "Ошибок нет, 90% — надежно."],
+          correct: 1 },
+        { text: "Статья: «Люди, пьющие кофе, в 2 раза реже болеют раком → кофе защищает от рака». Логическая ошибка?",
+          options: ["Корреляция ≠ причинно-следственная связь.",
+                    "Ошибка выжившего.",
+                    "Подмена тезиса.",
+                    "Апелляция к авторитету."],
+          correct: 0 },
+        { text: "На планёрке предложили процесс, который «используют все лидеры рынка». Это аргумент:",
+          options: ["Логически сильный, если лидеры успешны.",
+                    "Логическая ошибка «апелляция к большинству».",
+                    "Достаточное обоснование для внедрения.",
+                    "Требует немедленного голосования."],
+          correct: 1 },
+        { text: "Коллега: «Три месяца внедряем CRM, продажи не выросли → CRM бесполезна». Ошибка в рассуждении?",
+          options: ["Ложная дилемма.",
+                    "Поспешное обобщение (мало времени, другие факторы).",
+                    "Круг в доказательстве.",
+                    "Атака на личность."],
+          correct: 1 },
+        { text: "Какое утверждение является фактом (а не мнением/интерпретацией)?",
+          options: ["«Наш менеджер плохо справляется».",
+                    "«Бюджет проекта превышен на 15% согласно фин. отчёту за март».",
+                    "«Клиентам не нравится новый интерфейс».",
+                    "«Конкуренты работают эффективнее нас»."],
+          correct: 1 },
+        { text: "Вас просят принять решение по отчёту, где не указаны методы сбора данных. Ваши действия?",
+          options: ["Принимаю решение — отчёт выглядит профессионально.",
+                    "Отклоняю отчёт полностью.",
+                    "Запрашиваю методологию: как, когда, на ком собирали данные.",
+                    "Жду, пока кто-то другой задаст вопросы."],
+          correct: 2 },
+        { text: "Два эксперта дают противоположные прогнозы по рынку. Как поступите?",
+          options: ["Выберу того, кто старше и опытнее.",
+                    "Выберу того, чей прогноз оптимистичнее.",
+                    "Оценю аргументы каждого, проверю предыдущие прогнозы, учту конфликт интересов.",
+                    "Усредню оба прогноза."],
+          correct: 2 },
+        { text: "Бюджет: 80% на «проверенные инструменты» с аргументом «Мы всегда так делали». Это пример:",
+          options: ["Консервативной стратегии.",
+                    "Логической ошибки «апелляция к традиции».",
+                    "Наилучшей практики.",
+                    "Минимизации рисков."],
+          correct: 1 },
+        { text: "Отдел продаж говорит о росте клиентов, бухгалтерия — о снижении выручки. Ваши действия?",
+          options: ["Поверю отделу продаж — они ближе к клиентам.",
+                    "Поверю бухгалтерии — у них точные цифры.",
+                    "Узнаю определения: что каждый отдел считает «ростом клиентов» и «выручкой».",
+                    "Сообщу о конфликте руководству."],
+          correct: 2 },
+        { text: "Руководитель: «Если не внедрим ИИ до конца квартала, потеряем рынок и компания закроется». Это пример:",
+          options: ["Реалистичной оценки рисков.",
+                    "Ложной дилеммы (либо ИИ, либо крах).",
+                    "Стратегического планирования.",
+                    "Анализа сценариев."],
+          correct: 1 },
+        { text: "Какая привычка НЕ относится к критическому мышлению?",
+          options: ["Задавать вопрос «Откуда мы это знаем?»",
+                    "Искать подтверждение своей первоначальной точке зрения.",
+                    "Рассматривать контраргументы.",
+                    "Проверять достоверность источника."],
+          correct: 1 },
+        { text: "Постмортем: «Результат отличный, значит ошибка в расчётах не важна». Ваша реакция?",
+          options: ["Соглашаюсь — результат главное.",
+                    "Молчу, чтобы не портить атмосферу.",
+                    "Ошибку важно проанализировать, даже если итог хорош.",
+                    "Говорю, что участник некомпетентен."],
+          correct: 2 }
+    ];
+
+    // Хранение ответов пользователя (индексы выбранных вариантов)
+    let userAnswers = new Array(questionsData.length).fill(null);
+
+    // Рендер всех вопросов
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        let html = '';
+        questionsData.forEach((q, idx) => {
+            html += `
+                <div class="question-card" data-qidx="${idx}">
+                    <div class="question-text">${idx+1}. ${q.text}</div>
+                    <div class="options">
+            `;
+            q.options.forEach((opt, optIdx) => {
+                const isChecked = (userAnswers[idx] === optIdx);
+                const checkedAttr = isChecked ? 'checked' : '';
+                html += `
+                    <div class="option" data-q="${idx}" data-opt="${optIdx}">
+                        <input type="radio" name="q${idx}" id="q${idx}_opt${optIdx}" value="${optIdx}" ${checkedAttr}>
+                        <label for="q${idx}_opt${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</label>
+                    </div>
+                `;
+            });
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+
+        // Навесить обработчики на клик по блоку option (для удобства)
+        document.querySelectorAll('.option').forEach(block => {
+            const qIdx = parseInt(block.getAttribute('data-q'));
+            const optIdx = parseInt(block.getAttribute('data-opt'));
+            const radio = block.querySelector('input[type="radio"]');
+            block.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    radio.checked = true;
+                    // Триггерим событие change
+                    const changeEvent = new Event('change', { bubbles: true });
+                    radio.dispatchEvent(changeEvent);
+                }
+            });
+            if (radio) {
+                radio.addEventListener('change', (e) => {
+                    if (radio.checked) {
+                        userAnswers[qIdx] = optIdx;
+                    }
+                });
+            }
+        });
+
+        // дополнительно синхронизация уже существующих значений при перерисовке
+        for (let i = 0; i < questionsData.length; i++) {
+            const saved = userAnswers[i];
+            if (saved !== null) {
+                const radio = document.querySelector(`input[name="q${i}"][value="${saved}"]`);
+                if (radio) radio.checked = true;
+            }
+        }
+    }
+
+    // Получить результаты и построить обратную связь
+    function showResults() {
+        // проверяем, что все вопросы отвечены
+        let allAnswered = true;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] === null) {
+                allAnswered = false;
+                break;
+            }
+        }
+        if (!allAnswered) {
+            alert("Пожалуйста, ответьте на все 15 вопросов перед завершением теста.");
+            return false;
+        }
+
+        // Подсчёт правильных ответов
+        let correctCount = 0;
+        const feedbackDetails = [];
+        for (let i = 0; i < questionsData.length; i++) {
+            const isCorrect = (userAnswers[i] === questionsData[i].correct);
+            if (isCorrect) correctCount++;
+            let userChoiceText = (userAnswers[i] !== null) ? questionsData[i].options[userAnswers[i]] : "Не выбран";
+            let correctAnswerText = questionsData[i].options[questionsData[i].correct];
+            let explanation = getExplanationForQuestion(i);
+            feedbackDetails.push({
+                num: i+1,
+                question: questionsData[i].text,
+                userAnswer: userChoiceText,
+                correctAnswer: correctAnswerText,
+                isCorrect: isCorrect,
+                explanation: explanation
+            });
+        }
+
+        // Определяем уровень
+        let level = "";
+        let recommendation = "";
+        if (correctCount >= 13) {
+            level = "🔹 Высокий уровень критического мышления";
+            recommendation = "Отлично! Вы умеете проверять источники, видите логические ошибки. Тренинг поможет систематизировать навыки и работать с когнитивными искажениями.";
+        } else if (correctCount >= 9) {
+            level = "🔸 Средний уровень";
+            recommendation = "Хорошая база, но иногда вы доверяете авторитетам, традициям или обобщениям. Тренинг усилит вашу аргументацию и научит избегать ловушек.";
+        } else if (correctCount >= 5) {
+            level = "⚠️ Ниже среднего";
+            recommendation = "Вы часто путаете факты и мнения, не проверяете источники. Тренинг критически необходим — начнём с азов.";
+        } else {
+            level = "❌ Низкий уровень";
+            recommendation = "Крайне важно пройти тренинг: вы склонны к эмоциональным решениям и давлению. Базовый модуль поможет перестроить подход к информации.";
+        }
+
+        // Формируем блок с результатами
+        let resultHtml = `
+            <div class="result-area">
+                <h2>📊 Ваш результат: ${correctCount} из 15</h2>
+                <div class="score-text">${level}</div>
+                <p style="margin-bottom: 16px;">${recommendation}</p>
+                <hr>
+                <h3>📝 Детальная обратная связь по каждому вопросу</h3>
+        `;
+        for (let fb of feedbackDetails) {
+            const badge = fb.isCorrect ? '<span class="correct-badge">✓ верно</span>' : '<span class="wrong-badge">✗ ошибка</span>';
+            resultHtml += `
+                <div class="feedback-item">
+                    <strong>Вопрос ${fb.num}.</strong> ${fb.question}<br>
+                    <span style="font-size:0.9rem;">📌 Ваш ответ: ${fb.userAnswer} ${badge}<br>
+                    ✅ Правильный ответ: ${fb.correctAnswer}<br>
+                    💡 <strong>Обратная связь:</strong> ${fb.explanation}</span>
+                </div>
+            `;
+        }
+        resultHtml += `<button type="button" id="restartTestBtn" class="btn-secondary" style="margin-top:16px; width:auto;">🔄 Пройти тест заново</button>`;
+        resultHtml += `</div>`;
+
+        const resultContainer = document.getElementById('resultContainer');
+        resultContainer.innerHTML = resultHtml;
+        resultContainer.style.display = 'block';
+        
+        // скрыть форму и кнопки теста
+        document.getElementById('quizForm').style.display = 'none';
+        
+        const restartBtn = document.getElementById('restartTestBtn');
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                resetTest();
+            });
+        }
+        return true;
+    }
+
+    // Пояснения к каждому вопросу (обратная связь после теста)
+    function getExplanationForQuestion(qIndex) {
+        const explanations = [
+            "Правильно: спросить про конкретные исследования, выборку и методы. «Все исследования» — красный флаг. Доверие без проверки опасно.",
+            "Фишинг — критическое мышление требует проверки отправителя и ссылки, а также верификации через другой канал связи.",
+            "Главное — абсолютные значения: +150% от маленькой базы не показатель. Всегда проверяйте масштаб.",
+            "Выборка из 10 добровольцев нерепрезентативна. Нужен размер и случайный отбор.",
+            "Корреляция ≠ причинность. Кофепитие может быть связано с другими факторами.",
+            "Argumentum ad populum: популярность не доказывает истинность. Нужен анализ причин.",
+            "Поспешное обобщение: 3 месяца — малый срок, возможно лаг внедрения или помехи.",
+            "Факт — верифицируемые цифры из отчёта. Остальное — оценочные суждения.",
+            "Без методологии данные ненадёжны. Критическое мышление требует прозрачности.",
+            "Нужно оценить аргументы, бэкграунд, стимулы экспертов, а не выбирать на основе возраста или оптимизма.",
+            "Апелляция к традиции — «так всегда делали» не является обоснованием в меняющемся мире.",
+            "Противоречия снимаются уточнением определений и методов подсчёта у разных отделов.",
+            "Ложная дилемма: ультиматум «ИИ или крах» игнорирует другие варианты развития.",
+            "Поиск подтверждений своей точки зрения — предвзятость подтверждения, мешающая критике.",
+            "Даже при хорошем результате важно анализировать ошибки, чтобы система не допускала их в будущем."
+        ];
+        return explanations[qIndex] || "Критическое мышление требует анализа, проверки источников и логики.";
+    }
+
+    function resetTest() {
+        userAnswers = new Array(questionsData.length).fill(null);
+        document.getElementById('quizForm').style.display = 'block';
+        document.getElementById('resultContainer').style.display = 'none';
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Инициализация и обработчики
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        if (submitBtn) submitBtn.addEventListener('click', () => showResults());
+        if (resetBtn) resetBtn.addEventListener('click', () => resetTest());
+    });
+</script>
+</body>
+</html>
